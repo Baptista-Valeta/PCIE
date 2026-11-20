@@ -1,8 +1,15 @@
-import dotenv from 'dotenv';
-dotenv.config();
+require('dotenv').config({
+    path: '.env.local'
+});
+
+console.log('Variables de ambiente carregadas com sucesso:');
+console.log('PORT:', process.env.PORT);
+console.log('DB_NAME:', process.env.DB_NAME);
+console.log('DB_USER:', process.env.DB_USER);
+console.log('DB_PASSWORD:', process.env.DB_PASSWORD);
 
 // Configuração do banco de dados
-export const config_database = {
+module.exports = {
     development: {
         username: process.env.DB_USER,
         password: process.env.DB_PASSWORD,
