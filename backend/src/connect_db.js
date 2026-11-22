@@ -1,17 +1,20 @@
 const Sequelize = require('sequelize');
 const config_db = require('./config/database');
+// const perfil = require("./models/perfil");
 
 let connect_database = null;
 
 const sequelize = async () => {
-    console.log(connect_database);
     if(connect_database === null) {
         connect_database = new Sequelize(config_db);
-
         try{
-            const connect = await connect_database; 
+            await connect_database.authenticate();
             console.info('Banco de dados conectado com sucesso!');
-            return connect;
+
+            await Sequelize.define  
+
+            // perfil(config_db, true)
+            return connect_database;
         } catch(error) {
             console.error("Erro ao conectar com banco", error);
         };
