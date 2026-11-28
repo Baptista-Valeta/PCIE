@@ -4,6 +4,8 @@ backend/
 |
 |__src/
 |   |__config/
+|   |   |__database.js
+|
 |   |__controllers/
 |   |__middlewares/
 |   |__models/

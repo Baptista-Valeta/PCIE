@@ -5,30 +5,30 @@ module.exports = {
   async up (queryInterface, Sequelize) {
     await queryInterface.createTable('Utilizadores', { 
       id: {
-        type: DataTypes.INTEGER,
+        type: Sequelize.INTEGER,
         primaryKey: true,
         autoIncrement: true,
       },
       nome: {
-        type: DataTypes.STRING(120),
+        type: Sequelize.STRING(120),
         allowNull: false
       },
       email: {
-        type: DataTypes.STRING(180),
+        type: Sequelize.STRING(180),
         unique: true,
         allowNull: false
       },
       senha: {
-        type: DataTypes.STRING,
+        type: Sequelize.STRING,
         allowNull: false
       },
       perfil: {
-        type: DataTypes.ENUM('administrador', 'professor', 'encarregado'),
+        type: Sequelize.ENUM('administrador', 'professor', 'encarregado'),
         allowNull: false,
         defaultValue: 'encarregado'        
       },
       estado: {
-        type: DataTypes.ENUM('activo', 'inactivo'),
+        type: Sequelize.ENUM('activo', 'inactivo'),
         allowNull: false,
         defaultValue: 'inactivo'
       }

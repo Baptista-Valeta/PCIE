@@ -3,20 +3,47 @@
 /** @type {import('sequelize-cli').Migration} */
 module.exports = {
   async up (queryInterface, Sequelize) {
-    /**
-     * Add altering commands here.
-     *
-     * Example:
-     * await queryInterface.createTable('users', { id: Sequelize.INTEGER });
-     */
+    await queryInterface.createTable('EncarregadoAluno', {
+      id: {
+        type: Sequelize.INTEGER,
+        primaryKey: true,
+        autoIncrement: true,
+      },
+      encarregado_id: {
+        type: Sequelize.INTEGER,
+        allowNull: false,
+      },
+      aluno_id: {
+        type: Sequelize.INTEGER,
+        allowNull: false,
+      },
+      grau_parentesco: {
+        type: Sequelize.STRING(40),
+        allowNull: true
+      },
+      responsavel_principal: {
+        type: Sequelize.BOOLEAN,
+        defaultValue: true,
+        allowNull: true
+      },
+      estado: {
+        type: Sequelize.ENUM("activo", "inactivo"),
+        allowNull: false,
+        defaultValue: "inactivo"
+      }
+    }, {
+      timestamps: false,
+      tableName: 'EncarregadoAluno',
+      indexes: [
+        {
+          unique: true,
+          fields: ["encarregado_id", "aluno_id"]
+        }
+      ]
+    });
   },
 
   async down (queryInterface, Sequelize) {
-    /**
-     * Add reverting commands here.
-     *
-     * Example:
-     * await queryInterface.dropTable('users');
-     */
+    await queryInterface.dropTable('EncarregadoAluno');
   }
 };
