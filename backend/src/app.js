@@ -1,21 +1,41 @@
-import dotenv from 'dotenv';
-dotenv.config();
+require('dotenv').config({
+    path: '.env.local'
+});
+const express = require('express');
+const cors = require('cors');
 
-import express from 'express';
-
-const PORT = process.env.PORT || 5000;
+const router = require('./routes');
+const notFound = require('./middlewares/notFound');
+const errorHandler = require('./middlewares/errorHandler');
 
 const app = express();
 
-app.get('/', (req, res) => {
-    console.log('/')
-    res.json({
-            message: 'Server running successfully',
-            status: 'online',
-            service: 'PCIE - Platform Comunication and Information School',
-        });
-})
+// configuração do cors
+app.use(cors({
+   origin: process.env.CLIENT_URL,
+   methods: ['GET', 'POST', 'PUT', 'DELETE'],
+   allowedHeaders: ['Content-Type', 'Authorization']
+}));
 
-app.listen(PORT, () => {
-    console.log('Server running on port', PORT);
-});
+// middleware para interpretar json
+app.use(express.json({
+   limit: '1mb'
+}));
+
+// middleware para interpretar dados de formulário
+app.use(express.urlencoded({
+   extended: true,
+   limit: '1mb'
+}));
+
+// Registro de Rotas
+app.use(router);
+
+// Middleware para rotas inexistentes
+app.use(notFound);
+
+// Middleware global para erros
+app.use(errorHandler);
+
+// Exportar as configurações da aplicação express
+module.exports = app;
