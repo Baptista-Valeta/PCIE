@@ -31,6 +31,8 @@ module.exports.UtilizadorModel = sequelize.define('Utilizadores', {
       defaultValue: 'inactivo'
    }
 }, {
+   tableName: 'Utilizadores',
    timestamps: true,
-   tableName: 'Utilizadores'
+   createdAt: 'data_criacao',
+   updatedAt: 'data_atualizacao'
 });

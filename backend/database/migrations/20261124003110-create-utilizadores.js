@@ -31,8 +31,17 @@ module.exports = {
         type: Sequelize.ENUM('activo', 'inactivo'),
         allowNull: false,
         defaultValue: 'inactivo'
-      }
-      }, {
+      },
+      data_criacao: {
+        type: Sequelize.DATE,
+        defaultValue: new Date(),
+        allowNull: false
+      },
+      data_atualizacao: {
+        type: Sequelize.DATE,
+        defaultValue: new Date(),
+        allowNull: false
+      }}, {
         timestamps: true,
         tableName: 'Utilizadores'
       });

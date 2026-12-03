@@ -13,8 +13,11 @@
     "migrate:generate": "npx sequelize-cli migrate:generate --name",
     
     "seed:generate": "npx sequelize-cli seed:generate --name",
-    "seed:insert": "npx sequelize-cli db:seed:all",
-    "seed:undo": "npx sequelize-cli db:seed:undo"
+    "seed:insert": "npx sequelize-cli db:seed",
+    "seed:insert-all": "npx sequelize-cli db:seed:all",
+    "seed:undo": "npx sequelize-cli db:seed:undo",
+    "seed:undo-all": "npx sequelize-cli db:seed:undo:all"
+
   },
   "keywords": [],
   "author": "Baptista Valeta",

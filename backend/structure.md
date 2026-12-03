@@ -12,7 +12,7 @@ backend/
 |   |__repositories/
 |   |__routes/
 |   |__services/
-|   |__validatores/
+|   |__validators/
 |   |__app.js/
 |   |__server.js/
 |
