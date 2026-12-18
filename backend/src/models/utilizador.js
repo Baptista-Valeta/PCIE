@@ -28,7 +28,7 @@ module.exports.UtilizadorModel = sequelize.define('Utilizadores', {
    estado: {
       type: DataTypes.ENUM('activo', 'inactivo'),
       allowNull: false,
-      defaultValue: 'inactivo'
+      defaultValue: 'activo'
    }
 }, {
    tableName: 'Utilizadores',

@@ -1,8 +1,10 @@
-const { Login } = require('./auth.controller');
-const AuthLoginValidator = require('./auth.validator');
+const { Login, Register } = require('./auth.controller');
+const { AuthLoginValidator, AuthRegisterValidator } = require('./auth.validator');
 
-const authRoute = (router) => {
+const AuthRoute = (router) => {
    router.post('/auth/login', AuthLoginValidator, Login);
+
+   router.post('/auth/register/:type', AuthRegisterValidator, Register);
 };
 
-module.exports = authRoute;
+module.exports = AuthRoute;
