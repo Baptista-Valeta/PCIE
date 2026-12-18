@@ -6,29 +6,36 @@
   "scripts": {
     "start": "node src/server.js",
     "dev": "nodemon src/server.js",
-    
     "migrate": "npx sequelize db:migrate",
     "migrate:status": "npx sequelize db:migrate:status",
     "migrate:undo": "npx sequelize db:migrate:undo",
     "migrate:generate": "npx sequelize-cli migrate:generate --name",
-    
     "seed:generate": "npx sequelize-cli seed:generate --name",
-    "seed:insert": "npx sequelize-cli db:seed:all",
-    "seed:undo": "npx sequelize-cli db:seed:undo"
+    "seed:insert": "npx sequelize-cli db:seed",
+    "seed:insert-all": "npx sequelize-cli db:seed:all",
+    "seed:undo": "npx sequelize-cli db:seed:undo",
+    "seed:undo-all": "npx sequelize-cli db:seed:undo:all"
   },
   "keywords": [],
   "author": "Baptista Valeta",
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cookie-parser": "^1.4.7",
     "cors": "^2.8.6",
+    "csrf-csrf": "^4.1.0",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
+    "jsonwebtoken": "^9.0.3",
     "mysql2": "^3.24.6",
     "nodemon": "^3.1.14",
     "sequelize": "^6.37.8"
   },
   "devDependencies": {
-    "sequelize-cli": "^6.6.5"
+    "sequelize-cli": "^6.6.5",
+    "supertest": "^7.3.2"
   }
 }

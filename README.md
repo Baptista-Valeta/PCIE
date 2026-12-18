@@ -95,11 +95,11 @@ Antes de iniciar o projeto localmente, garante que tens instalado na tua máquin
 ```text
 backend/
 |__config/
-|   |__database.js
+|   |__database.js -> Conexão com o banco de dados usado pelo sequelize-cli
 |
 |__src/
 |   |__config/
-|   |   |__database.js
+|   |   |__database.js -> Conexão usada pela aplicação express
 |
 |   |__controllers/
 |   |__middlewares/

@@ -4,15 +4,20 @@ backend/
 |
 |__src/
 |   |__config/
+|   |   |__auth.js                  -> Centralizar as configurações do JWT e do cookie.
+|   |   |__cors.js                  -> Definir a comunicação autorizada entre Angular e Express.
 |   |   |__database.js
 |
 |   |__controllers/
 |   |__middlewares/
 |   |__models/
+|   |__modules/
+|   |   |__auth/
+|   |       |__auth.routes.js
+|   |       |__auth.controller.js
+|   |       |__auth.service.js
+|   |       |__auth.validator.js
 |   |__repositories/
-|   |__routes/
-|   |__services/
-|   |__validatores/
 |   |__app.js/
 |   |__server.js/
 |

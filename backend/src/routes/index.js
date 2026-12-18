@@ -1,17 +1,11 @@
 const express = require('express');
 
+const base_route = require('./base');
+const AuthRoute = require('../modules/auth/auth.route');
+
 const router = express.Router();
 
-router.get('/pcie', (req, res) => {
-   console.log('[GET] /pcie');
+base_route(router);
+AuthRoute(router);
 
-   return res.status(200).json({
-      sucess: true,
-      message: {
-         status: 'online',
-         running: 'server running in port 3200'
-      }
-   });
-});
-
-module.exports = router;
+module.exports = router;  
